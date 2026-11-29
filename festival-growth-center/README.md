@@ -18,6 +18,15 @@ The SQLite database (`data/campusfest.db`) ships pre-seeded from the official da
 
 **AI Copilot (optional):** set `GEMINI_API_KEY` in `.env.local` (free from Google AI Studio). Without a key, every other feature works; the copilot shows a clear "not configured" state.
 
+## Deployment (Vercel)
+```bash
+cd festival-growth-center
+npx vercel                 # preview deploy (login required)
+npx vercel env add GEMINI_API_KEY production
+npx vercel --prod
+```
+**Serverless note:** Vercel's filesystem is read-only, so on cold start the shipped SQLite DB is copied to `/tmp` and used from there — all features work and writes persist per warm instance; the shipped file re-seeds any cold start. For a permanently writable multi-instance store, point `lib/db.ts` at Supabase Postgres (schema is portable). For evaluation, the local demo (above) is the primary working product with full durability; the Vercel link is a convenience preview.
+
 ## Data provenance & rules
 - Source: `Attendee Dataset.xlsx` (official assignment data) — CampusFest 2025, synthetic, Jan 15–Apr 20 2025, IST
 - Dedup: exact source IDs deduplicated (4 registration-history, 20 check-in, 2 daily rows)
