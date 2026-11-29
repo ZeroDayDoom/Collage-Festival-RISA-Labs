@@ -1,20 +1,28 @@
 export function KpiTile({
-  label, value, sub, tone = "default", progress,
+  label, value, sub, tone = "default", progress, stamp,
 }: {
   label: string; value: string; sub?: string; tone?: "default" | "good" | "warn" | "bad"; progress?: number;
+  stamp?: string;
 }) {
-  const toneClass =
-    tone === "good" ? "text-emerald-400" : tone === "warn" ? "text-amber-400" : tone === "bad" ? "text-rose-400" : "text-slate-100";
-  const barClass =
-    tone === "good" ? "bg-emerald-500" : tone === "warn" ? "bg-amber-500" : tone === "bad" ? "bg-rose-500" : "bg-indigo-500";
+  const toneColor =
+    tone === "good" ? "#4ade80" : tone === "warn" ? "#fbbf24" : tone === "bad" ? "#fb7185" : "#a78bfa";
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-      <div className="text-xs uppercase tracking-wide text-slate-400">{label}</div>
-      <div className={`text-2xl font-semibold mt-1 ${toneClass}`}>{value}</div>
-      {sub && <div className="text-xs text-slate-400 mt-1">{sub}</div>}
+    <div className="pass panel p-4 pr-8">
+      <div className="flex items-start justify-between gap-2">
+        <div className="text-[10px] font-bold tracking-[0.18em] uppercase text-[var(--ink-dim)]">{label}</div>
+        {stamp && (
+          <span className="text-[9px] font-bold tracking-[0.14em] uppercase px-1.5 py-0.5 rounded border"
+            style={{ color: toneColor, borderColor: `${toneColor}55`, background: `${toneColor}14` }}>
+            {stamp}
+          </span>
+        )}
+      </div>
+      <div className="font-display text-[30px] mt-1.5" style={{ color: toneColor }}>{value}</div>
+      {sub && <div className="text-[11px] text-[var(--ink-dim)] mt-1 leading-snug">{sub}</div>}
       {progress !== undefined && (
-        <div className="mt-2 h-1.5 rounded-full bg-slate-800 overflow-hidden">
-          <div className={`h-full ${barClass}`} style={{ width: `${Math.min(100, Math.max(0, progress * 100))}%` }} />
+        <div className="mt-2.5 h-1.5 rounded-full bg-[rgba(168,130,255,0.12)] overflow-hidden">
+          <div className="h-full rounded-full"
+            style={{ width: `${Math.min(100, Math.max(0, progress * 100))}%`, background: `linear-gradient(90deg, #7c3aed, ${toneColor})` }} />
         </div>
       )}
     </div>

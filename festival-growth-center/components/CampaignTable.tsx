@@ -23,58 +23,60 @@ export default function CampaignTable({ initial }: { initial: CampaignPerf[] }) 
   }
 
   const totalPlanned = rows.filter((r) => r.active).reduce((s, r) => s + r.budget_inr, 0);
+  const over = totalPlanned > 300000;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-      <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-        <div className="text-sm text-slate-300">
-          Total planned budget (active): <span className={`font-semibold ${totalPlanned > 300000 ? "text-rose-400" : "text-emerald-400"}`}>{inr(totalPlanned)}</span>
-          <span className="text-slate-500"> / {inr(300000)} approved</span>
+    <div className="panel p-5">
+      <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
+        <div className="text-[12px] text-[var(--ink-dim)]">
+          Total committed to active campaigns:{" "}
+          <span className="font-display text-lg" style={{ color: over ? "#fb7185" : "#4ade80" }}>{inr(totalPlanned)}</span>
+          <span className="text-[var(--ink-dim)]"> / {inr(300000)} approved</span>
         </div>
-        {saved && <span className="text-xs text-emerald-400">Saved ✓ analytics re-projected</span>}
+        {saved && <span className="pill pill-live"><span className="dot" /> Saved · analytics re-projected</span>}
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-xs">
-          <thead className="text-slate-400 text-left border-b border-slate-800">
+        <table className="lineup-table w-full">
+          <thead>
             <tr>
-              <th className="py-2 pr-3">Campaign</th>
-              <th className="py-2 pr-3">Channel</th>
-              <th className="py-2 pr-3">Owner</th>
-              <th className="py-2 pr-3">2025 spend</th>
-              <th className="py-2 pr-3">2025 ₹/attendee</th>
-              <th className="py-2 pr-3">Planned 2026 budget</th>
-              <th className="py-2 pr-3">Active</th>
+              <th>On the bill</th><th>Stage</th><th>Owner</th><th>2025 burn</th><th>2025 ₹/head</th><th>2026 budget</th><th>Status</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((c) => (
-              <tr key={c.campaign_id} className="border-b border-slate-800/60">
-                <td className="py-2 pr-3 font-medium text-slate-200">{c.campaign_name}</td>
-                <td className="py-2 pr-3 text-slate-400">{c.channel}</td>
-                <td className="py-2 pr-3 text-slate-400">{c.owner_name}</td>
-                <td className="py-2 pr-3">{inr(c.spend)}</td>
-                <td className={`py-2 pr-3 ${c.cost_per_attendee <= 110 ? "text-emerald-400" : c.cost_per_attendee >= 250 ? "text-rose-400" : ""}`}>
+              <tr key={c.campaign_id}>
+                <td className="font-semibold">{c.campaign_name}</td>
+                <td className="text-[10px] tracking-[0.14em] uppercase text-[rgba(169,156,201,0.7)]">{c.channel}</td>
+                <td className="text-[var(--ink-dim)]">{c.owner_name}</td>
+                <td>{inr(c.spend)}</td>
+                <td className="font-bold" style={{ color: c.cost_per_attendee <= 110 ? "#4ade80" : c.cost_per_attendee >= 250 ? "#fb7185" : "inherit" }}>
                   {c.attended ? inr(c.cost_per_attendee) : "—"}
                 </td>
-                <td className="py-2 pr-3">
+                <td>
                   <input
                     type="number"
                     defaultValue={c.budget_inr}
                     min={0}
                     step={1000}
-                    className="w-28 bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs"
+                    className="input-fest w-28"
                     onBlur={(e) => {
                       const v = Number(e.target.value);
                       if (v !== c.budget_inr && v >= 0) save(c.campaign_id, { budget_inr: v });
                     }}
                   />
                 </td>
-                <td className="py-2 pr-3">
+                <td>
                   <button
                     onClick={() => save(c.campaign_id, { active: !c.active })}
-                    className={`px-2 py-1 rounded-md text-[11px] border ${c.active ? "border-emerald-700 bg-emerald-900/40 text-emerald-300" : "border-slate-700 bg-slate-800 text-slate-400"}`}
+                    className="pill"
+                    style={{
+                      color: c.active ? "#86efac" : "#a99cc9",
+                      borderColor: c.active ? "rgba(74,222,128,0.4)" : "rgba(168,130,255,0.3)",
+                      background: c.active ? "rgba(34,197,94,0.12)" : "transparent",
+                    }}
                   >
-                    {c.active ? "Active" : "Paused"}
+                    <span className="dot" style={{ background: c.active ? "#4ade80" : "#6b5b95", boxShadow: c.active ? "0 0 8px #4ade80" : "none", animation: c.active ? "pulse 1.8s ease-in-out infinite" : "none" }} />
+                    {c.active ? "On stage" : "Off stage"}
                   </button>
                 </td>
               </tr>
@@ -82,8 +84,8 @@ export default function CampaignTable({ initial }: { initial: CampaignPerf[] }) 
           </tbody>
         </table>
       </div>
-      <p className="text-[11px] text-slate-500 mt-3">
-        Budget edits persist to the database and immediately re-drive the projection on the Dashboard and the AI copilot&apos;s answers.
+      <p className="text-[10.5px] text-[rgba(169,156,201,0.6)] mt-4">
+        Budget edits persist to the database and immediately re-drive the projection on the Dashboard and the AI analyst&apos;s answers.
       </p>
     </div>
   );

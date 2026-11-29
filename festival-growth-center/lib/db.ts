@@ -246,8 +246,8 @@ export function getDailyTrend(): { date: string; spend: number; sessions: number
   const db = getDb();
   const spendRows = db
     .prepare(
-      `SELECT activity_date date, SUM(marketing_spend_inr) spend, SUM(landing_page_sessions) sessions
-       FROM campaign_daily GROUP BY activity_date ORDER BY activity_date`
+      `SELECT DATE(activity_date) date, SUM(marketing_spend_inr) spend, SUM(landing_page_sessions) sessions
+       FROM campaign_daily GROUP BY DATE(activity_date) ORDER BY DATE(activity_date)`
     )
     .all() as any[];
   const regRows = db

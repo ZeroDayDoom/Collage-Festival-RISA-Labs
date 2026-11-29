@@ -82,25 +82,28 @@ export default function ChatWidget() {
     <>
       <button
         onClick={() => setOpen((o) => !o)}
-        className="fixed bottom-5 right-5 z-50 h-13 w-13 rounded-full bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-900/50 px-4 py-3 text-sm font-semibold transition"
+        className="btn-fest fixed bottom-5 right-5 z-50"
       >
-        {open ? "✕ Close" : "✨ Copilot"}
+        {open ? "✕ Close" : "✨ Ask the Analyst"}
       </button>
 
       {open && (
-        <div className="fixed bottom-20 right-5 z-50 w-[400px] max-w-[calc(100vw-2.5rem)] h-[560px] max-h-[calc(100vh-7rem)] rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-800 bg-slate-900/80">
-            <div className="text-sm font-semibold">✨ AI Growth Copilot</div>
-            <div className="text-[11px] text-slate-400">Grounded in the festival database — not generic knowledge</div>
+        <div className="fixed bottom-20 right-5 z-50 w-[400px] max-w-[calc(100vw-2.5rem)] h-[560px] max-h-[calc(100vh-8rem)] panel flex flex-col overflow-hidden"
+          style={{ boxShadow: "0 24px 80px -20px rgba(217,70,239,0.5)" }}>
+          <div className="px-4 py-3 border-b border-[var(--line)] bg-[rgba(139,92,246,0.10)]">
+            <div className="font-display text-base text-[var(--ink)]">✨ The Growth Analyst</div>
+            <div className="text-[10.5px] tracking-[0.08em] text-[var(--ink-dim)]">
+              Grounded in the festival database — never generic AI knowledge
+            </div>
           </div>
 
           <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
             {messages.length === 0 && (
               <div className="space-y-2">
-                <p className="text-xs text-slate-400">Ask about performance, diagnoses, or decisions. Try:</p>
+                <p className="text-[11px] text-[var(--ink-dim)]">Ask about performance, diagnosis, or decisions. Try:</p>
                 {SUGGESTIONS.map((s) => (
                   <button key={s} onClick={() => send(s)}
-                    className="block w-full text-left text-xs px-3 py-2 rounded-lg border border-slate-700 bg-slate-800/60 hover:bg-slate-800 transition">
+                    className="block w-full text-left text-[11.5px] px-3 py-2 rounded-xl border border-[var(--line)] bg-[rgba(10,5,20,0.5)] hover:border-fuchsia-500/50 hover:bg-fuchsia-500/5 transition">
                     {s}
                   </button>
                 ))}
@@ -109,25 +112,26 @@ export default function ChatWidget() {
 
             {messages.map((m, i) => (
               <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
-                <div className={`max-w-[88%] rounded-xl px-3 py-2 text-xs leading-5 whitespace-pre-wrap ${
-                  m.role === "user" ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-200"
+                <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[12px] leading-relaxed whitespace-pre-wrap ${
+                  m.role === "user"
+                    ? "bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white rounded-br-md"
+                    : "bg-[rgba(18,8,31,0.9)] border border-[var(--line)] text-[var(--ink)] rounded-bl-md"
                 }`}>
                   {m.text}
                   {m.proposedTask && (
-                    <div className="mt-2 rounded-lg border border-amber-700/60 bg-amber-950/30 p-2.5">
-                      <div className="text-[10px] uppercase tracking-wide text-amber-300 mb-1">Proposed task — your confirmation needed</div>
-                      <div className="font-medium text-amber-100">{m.proposedTask.title}</div>
-                      {m.proposedTask.description && <div className="text-[11px] text-slate-300 mt-0.5">{m.proposedTask.description}</div>}
-                      <div className="text-[10px] text-slate-400 mt-1">
+                    <div className="mt-2.5 rounded-xl border border-amber-500/50 bg-amber-500/10 p-2.5">
+                      <div className="text-[9.5px] font-bold tracking-[0.16em] uppercase text-amber-300 mb-1">Proposed task — needs your approval</div>
+                      <div className="font-semibold text-amber-100 text-[12px]">{m.proposedTask.title}</div>
+                      {m.proposedTask.description && <div className="text-[11px] text-[var(--ink-dim)] mt-0.5">{m.proposedTask.description}</div>}
+                      <div className="text-[10px] text-[var(--ink-dim)] mt-1.5">
                         {m.proposedTask.owner_name && <span>Owner: {m.proposedTask.owner_name} · </span>}
                         Priority: {m.proposedTask.priority ?? "medium"}
                         {m.proposedTask.due_date && <span> · Due {m.proposedTask.due_date}</span>}
                       </div>
                       {m.taskApproved ? (
-                        <div className="text-[11px] text-emerald-400 mt-1.5">✓ Task created — see Execution Board</div>
+                        <div className="text-[11px] font-semibold text-emerald-400 mt-2">✓ Task created — see the Crew Board</div>
                       ) : (
-                        <button onClick={() => approveTask(i)}
-                          className="mt-1.5 text-[11px] px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-medium">
+                        <button onClick={() => approveTask(i)} className="btn-fest mt-2 !py-1.5 !px-3 !text-[10px]">
                           Approve &amp; create task
                         </button>
                       )}
@@ -137,26 +141,23 @@ export default function ChatWidget() {
               </div>
             ))}
 
-            {busy && <div className="text-xs text-slate-500 animate-pulse">Copilot is querying the data…</div>}
+            {busy && <div className="text-[11px] text-fuchsia-300 animate-pulse">The analyst is querying the data…</div>}
             {notConfigured && (
-              <div className="text-[11px] text-amber-300 rounded-lg border border-amber-800 bg-amber-950/30 p-2">
+              <div className="text-[11px] text-amber-300 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5">
                 Add GEMINI_API_KEY to .env.local and restart the dev server.
               </div>
             )}
           </div>
 
-          <div className="p-3 border-t border-slate-800 flex gap-2">
+          <div className="p-3 border-t border-[var(--line)] flex gap-2">
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && send()}
               placeholder="Ask about campaigns, funnel, budgets…"
-              className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs"
+              className="input-fest flex-1"
             />
-            <button onClick={() => send()} disabled={busy}
-              className="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-xs font-medium">
-              Send
-            </button>
+            <button onClick={() => send()} disabled={busy} className="btn-fest disabled:opacity-50">Send</button>
           </div>
         </div>
       )}
