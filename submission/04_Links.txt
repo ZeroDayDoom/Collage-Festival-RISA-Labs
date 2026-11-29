@@ -1,0 +1,44 @@
+CAMPUSFEST MUMBAI 2026 — RISA LABS GROWTH APM SUBMISSION
+Ankit Rewar (23B2176) · Challenge A: Attendee Growth
+
+────────────────────────────────────────────────────────
+1. WORKING PRODUCT (LIVE)
+────────────────────────────────────────────────────────
+https://festival-growth-center-zeta.vercel.app
+
+Analytics dashboard + campaign funding desk + crew task board
++ embedded AI growth analyst (Gemini, grounded in the dataset).
+
+────────────────────────────────────────────────────────
+2. SOURCE CODE + README
+────────────────────────────────────────────────────────
+https://github.com/ZeroDayDoom/Collage-Festival-RISA-Labs
+
+Includes: data pipeline, growth model, strategy slides (editable
+HTML + PDF + PPTX), full README with calculations, and the
+pre-seeded database. Run locally: cd festival-growth-center
+&& npm install && npm run dev
+
+────────────────────────────────────────────────────────
+3. HOW TO TEST THE AI CHATBOT (IMPORTANT)
+────────────────────────────────────────────────────────
+The copilot answers ONLY from the provided CampusFest dataset
+(pre-loaded in the app). Suggested questions:
+ • "Which campaigns are underperforming and why?"
+ • "How are we tracking against the 2,200 visitor target?"
+ • "If we recover 35% of the 450 confirmed no-shows, are we
+    above target?"
+ • Ask it something the data doesn't track (e.g. Instagram
+   followers) — it will say the data can't answer.
+Note: it drafts tasks only after your confirmation, and budget
+edits on the Campaigns page instantly re-project the plan.
+If Gemini's models are momentarily overloaded, retry after a
+few seconds — everything else works regardless.
+
+────────────────────────────────────────────────────────
+4. FILES IN THIS FOLDER
+────────────────────────────────────────────────────────
+01_Growth_Strategy.pdf ......... 3-slide strategy deck (Part 1)
+02_Product_Demo_Video.mp4 ...... complete workflow demo
+03_README.pdf .................. research, math, limitations
+04_Links.txt ................... this file

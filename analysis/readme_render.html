@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 0.6in; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Calibri, sans-serif; color: #1e293b; font-size: 10.5px; line-height: 1.5; }
+  h1 { font-size: 20px; color: #0f172a; border-bottom: 3px solid #4f46e5; padding-bottom: 6px; }
+  h1 .sub { display:block; font-size: 12px; color: #64748b; font-weight: 400; margin-top: 4px; }
+  h2 { font-size: 14px; color: #4f46e5; margin-top: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }
+  h3 { font-size: 11.5px; color: #0f172a; margin-top: 12px; }
+  code, pre { font-family: Consolas, monospace; background: #f1f5f9; border-radius: 4px; font-size: 9.5px; }
+  pre { padding: 8px 10px; overflow: hidden; white-space: pre-wrap; }
+  code { padding: 1px 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  th { background: #1e293b; color: #fff; font-size: 9.5px; padding: 4px 7px; text-align: left; }
+  td { font-size: 9.8px; padding: 4px 7px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  ul { padding-left: 16px; margin: 6px 0; }
+  li { margin-bottom: 3px; }
+  .meta { color: #64748b; font-size: 10px; }
+  img { display: none; }
+</style></head>
+<body>
+<div id="c">Loading…</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+document.getElementById("c").innerHTML = marked.parse("# Festival Growth Center \u2014 CampusFest Mumbai 2026\n\nGrowth command center for **Challenge A: Attendee Growth** \u2014 analytics dashboard, campaign & task management, and an embedded AI growth analyst, all grounded in the provided CampusFest 2025 dataset.\n\n## What's inside\n1. **Dashboard** \u2014 full funnel (reach \u2192 sessions \u2192 registrations \u2192 confirmed \u2192 attended), targets vs actuals (versioned targets), campaign KPIs (CAC, \u20b9/attendee, show-up %), budget pacing, daily trend, live projection (base/stretch model from Slide 1)\n2. **Campaign management** \u2014 edit campaign budgets/active flags; changes reflow into analytics instantly\n3. **Task management** \u2014 owners, priorities, deadlines, bet tags; new tasks feed the execution view\n4. **AI Growth Copilot** \u2014 Gemini function-calling over the actual SQLite data: answers metrics questions, diagnoses underperformers, recommends scale/change/stop, drafts tasks with user confirmation, and honestly says when the data can't answer\n\n## Quick start\n```bash\ncd festival-growth-center\nnpm install\nnpm run dev          # http://localhost:3000\n```\nThe SQLite database (`data/campusfest.db`) ships pre-seeded from the official dataset (deduplicated per the dataset rules). To rebuild: `python ../analysis/build_db.py`.\n\n**AI Copilot (optional):** set `GEMINI_API_KEY` in `.env.local` (free from Google AI Studio). Without a key, every other feature works; the copilot shows a clear \"not configured\" state.\n\n## Deployment (Vercel)\n```bash\ncd festival-growth-center\nnpx vercel                 # preview deploy (login required)\nnpx vercel env add GEMINI_API_KEY production\nnpx vercel --prod\n```\n**Serverless note:** Vercel's filesystem is read-only, so on cold start the shipped SQLite DB is copied to `/tmp` and used from there \u2014 all features work and writes persist per warm instance; the shipped file re-seeds any cold start. For a permanently writable multi-instance store, point `lib/db.ts` at Supabase Postgres (schema is portable). For evaluation, the local demo (above) is the primary working product with full durability; the Vercel link is a convenience preview.\n\n## Data provenance & rules\n- Source: `Attendee Dataset.xlsx` (official assignment data) \u2014 CampusFest 2025, synthetic, Jan 15\u2013Apr 20 2025, IST\n- Dedup: exact source IDs deduplicated (4 registration-history, 20 check-in, 2 daily rows)\n- Status: latest `registration_history` version per registration (as-of logic; no future leakage)\n- Attendance: `admitted` + `verified` check-ins only, distinct persons\n- Goals: external persons only; anonymous metrics (impressions/reach/sessions/starts) never counted as unique people\n- Targets are versioned (launch plan Jan 15 / revised plan Mar 15) and shown as-in-effect-over-time\n\n## Key findings the product is built on\nSee `../analysis/FINDINGS.md` \u2014 campaign economics (\u20b981/attendee partnerships vs \u20b9337/attendee creators), the 450-confirmed-no-show leak, and the inverted spend/efficiency ratio.\n\n## Growth model (Slide 1)\nSee `../analysis/growth_model.py` \u2014 bottom-up per-channel funnel from observed rates; Base 2,498 (+20%), Stretch 2,822 (+35%) on the same \u20b93.0L budget. All assumptions labeled [Data] vs [Assumption].\n\n## Strategy slides\n`../slides/SLIDE_1.md`, `SLIDE_2.md` (RICE-ranked bets), `SLIDE_3.md` (thresholds & adaptation).\n\n## Tools used\n- Next.js 16 (App Router, TypeScript, Tailwind), Recharts, better-sqlite3 (local persistence \u2014 Supabase-swappable schema), Google Gemini (`@google/genai`) for the copilot\n- Python (pandas) for data cleaning/analysis; the assignment's provided dataset, unmodified upstream\n\n## Known limitations\n- **AI provider load:** during periods of heavy demand Google's models can return 503/504s. The copilot mitigates this with a 7-model fallback chain, per-request timeouts, and a wall-clock budget \u2014 degrading to a clear \"models are busy, try again\" message instead of hanging or failing. All non-AI features are unaffected.\n- Copilot requires a Gemini API key; without one it is disabled by design (no hardcoded answers)\n- Simulated 2026 planning data (budgets, tasks) created by us \u2014 clearly separated from 2025 actuals\n- Venue capacity (4,000/day) is an assumption, not dataset-sourced\n- Attribution is first-touch by campaign; alternatives would change CAC, not the reallocation conclusion\n");
+</script>
+</body></html>
