@@ -6,7 +6,7 @@ import {
 } from "@/lib/db";
 
 const MODEL_CHAIN = (process.env.GEMINI_MODELS ??
-  "gemini-3.6-flash,gemini-3.5-flash,gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-latest")
+  "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.5-flash,gemini-3.8-flash,gemini-3.7-flash,gemini-flash-latest")
   .split(",")
   .map((m) => m.trim())
   .filter(Boolean);
@@ -201,9 +201,9 @@ CONTEXT: 2025 actuals (external people only, per dataset target semantics): 2,80
 
 interface ChatMessage { role: "user" | "model"; text: string }
 
-// Vercel serverless: cap function lifetime (Hobby max 60s).
-export const maxDuration = 60;
-const WALL_CLOCK_BUDGET_MS = 52_000;
+// Vercel serverless: Fluid compute allows long-running functions (Hobby up to 300s).
+export const maxDuration = 120;
+const WALL_CLOCK_BUDGET_MS = 110_000;
 
 export async function POST(req: NextRequest) {
   const startedAt = Date.now();
