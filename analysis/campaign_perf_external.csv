@@ -1,0 +1,8 @@
+campaign_id,campaign_name,channel,owner_name,spend,regs,confirmed,attended,showup,cac,rpa
+C01,Campus Ambassadors,ambassadors,Meera Iyer,42000,520,480,390,75.0,81.0,108.0
+C02,Paid Social,paid_social,Arjun Verma,93000,680,580,340,50.0,137.0,274.0
+C03,Creator Partners,creators,Nisha Rao,59000,350,290,175,50.0,169.0,337.0
+C04,College Partnerships,college_partners,Meera Iyer,31000,450,420,385,85.6,69.0,81.0
+C05,Student Referrals,referrals,Dev Malhotra,19000,350,320,275,78.6,54.0,69.0
+C06,Organic Search,organic,Arjun Verma,14000,250,225,195,78.0,56.0,72.0
+C07,Community Groups,community,Nisha Rao,16000,200,185,165,82.5,80.0,97.0

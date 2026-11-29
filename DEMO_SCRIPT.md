@@ -5,7 +5,7 @@ The assignment requires demonstrating **one complete workflow** where the chatbo
 ## Pre-demo checklist (2 min)
 - [ ] `cd festival-growth-center && npm run dev` → open http://localhost:3000
 - [ ] `.env.local` contains `GEMINI_API_KEY=...` (copilot enabled)
-- [ ] Dashboard loads with numbers (2,090 attended · 2,840 registrations · ₹274K spend)
+- [ ] Dashboard loads with numbers (2,050 attended · 2,800 registrations · ₹274K spend)
 - [ ] Execution Board shows 6 seeded tasks
 
 ---
@@ -15,7 +15,7 @@ The assignment requires demonstrating **one complete workflow** where the chatbo
 ### Act 1 — Measure (Dashboard)
 > "This is our command center. Everything is computed from the provided CampusFest 2025 dataset — deduplicated, version-aware, no future leakage."
 
-**Point at:** the 9-stage funnel → "2,090 verified attendees vs the official 2,200 target — we missed by 110. Here's why, and here's the fix."
+**Point at:** the 9-stage funnel → "2,050 verified external attendees vs the official 2,200 target — we missed by 150. Here's why, and here's the fix."
 
 **Point at:** campaign efficiency table → "Notice the inversion: our two most expensive channels per attendee are red, the cheapest are green."
 
@@ -49,7 +49,7 @@ Open the ✨ Copilot and ask, exactly:
 
 9. Ask a calculation question to show reliable math:
    - **"If we recover 35% of the 450 confirmed no-shows, what's our new attendance and are we above the 2,200 target?"**
-   Expected: 2,090 + 157.5 ≈ 2,248 → "yes, above target by ~48."
+   Expected: 2,050 + 157.5 ≈ 2,208 → "yes, above target by ~8 — razor-thin, which is exactly why the reconfirmation bet is ranked #1."
 
 ---
 

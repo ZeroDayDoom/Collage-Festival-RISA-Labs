@@ -9,10 +9,10 @@ import pandas as pd
 # cps = cost per landing session; reg_rate = sessions->registration;
 # confirm = registration->confirmed; showup = confirmed->attended
 CH = {
-    # name: (spend, sessions, regs, confirmed, attended)
+    # name: (spend, sessions, regs, confirmed, attended)  — EXTERNAL people only
     "College Partnerships": (31000, 5246, 450, 420, 385),
     "Student Referrals":    (19000, 2575, 350, 320, 275),
-    "Organic Search":       (14000, 1893, 290, 265, 215),
+    "Organic Search":       (14000, 1893, 250, 225, 195),
     "Community Groups":     (16000, 1898, 200, 185, 165),
     "Campus Ambassadors":   (42000, 3724, 520, 480, 390),
     "Paid Social":          (93000, 5282, 680, 580, 340),
@@ -31,7 +31,7 @@ print(f"\nTOTAL: spend={df.spend.sum():,.0f}  attendees={df.attended.sum():,.0f}
       f"blended RPA={df.spend.sum()/df.attended.sum():,.0f}")
 
 BUDGET = 300_000  # revised approved budget [Data]
-ATTENDEES_2025 = 2090
+ATTENDEES_2025 = 2050  # external admitted+verified (dataset target semantics)
 
 # ---- Capacity constraints [Assumption] — stated, not hidden ----
 # Partnerships limited by addressable colleges in city catchment; referral rate scales with
@@ -46,6 +46,8 @@ HEADROOM = {
     "Paid Social":          3.0,   # can absorb spend (that is the problem)
     "Creator Partners":     2.5,
 }
+# db.ts keys by the raw channel string — keep both in sync:
+# ambassadors:2.2, paid_social:3.0, creators:2.5, college_partners:2.6, referrals:2.4, organic:1.3, community:2.0
 
 def project(spend_alloc, cps_infl=1.0, reg_uplift=1.0, confirm_uplift=1.0,
             showup_uplift=1.0, showup_override=None):
@@ -98,9 +100,9 @@ stretch_showup = {
 }
 stretch_df, stretch_att = project(stretch_alloc, reg_uplift=1.10, showup_override=stretch_showup)
 
-# Walk-in & day-of capture (from data: 125 walk-ins observed = 3.4% of external) [Data+Assumption]
-walkin_base = 150      # base: slight increase via on-ground QR [Assumption]
-walkin_stretch = 260   # stretch: day-of capture motion across partner colleges
+# Walk-in & day-of capture (from data: 125 external walk-ins observed = 3.4% of external) [Data+Assumption]
+walkin_base = 130      # base: slight increase via on-ground QR [Assumption]
+walkin_stretch = 240   # stretch: day-of capture motion across partner colleges
 recovery_noshow_base = 0.0
 
 print("\n=== BASE CASE (same ₹300K, reallocated) ===")

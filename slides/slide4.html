@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 13.333in; height: 7.5in; font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #0f172a; background: #ffffff; overflow: hidden; }
+  .slide { width: 100%; height: 100%; padding: 0.45in 0.55in; display: flex; flex-direction: column; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #4f46e5; padding-bottom: 10px; margin-bottom: 14px; }
+  .kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6366f1; font-weight: 700; }
+  h1 { font-size: 28px; line-height: 1.1; margin-top: 3px; }
+  .author { text-align: right; font-size: 13px; color: #334155; }
+  .author b { display: block; font-size: 15px; color: #0f172a; }
+  .cols { display: flex; gap: 22px; flex: 1; min-height: 0; }
+  .story { flex: 1.15; }
+  .story p { font-size: 12.8px; line-height: 1.55; color: #1e293b; margin-bottom: 11px; }
+  .story .lead { font-size: 14.5px; line-height: 1.5; font-weight: 500; color: #0f172a; margin-bottom: 12px; }
+  .story b { color: #4f46e5; }
+  .side { flex: 0.85; display: flex; flex-direction: column; gap: 12px; }
+  .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+  .card h3 { font-size: 12px; color: #4f46e5; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; }
+  th { background: #1e293b; color: #fff; font-size: 10.5px; padding: 4px 7px; text-align: left; font-weight: 600; }
+  td { font-size: 11.5px; padding: 4px 7px; border-bottom: 1px solid #e2e8f0; }
+  .was { color: #94a3b8; text-decoration: line-through; }
+  .now { font-weight: 700; color: #059669; }
+  .quote { border-left: 4px solid #4f46e5; background: #eef2ff; border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 12.5px; line-height: 1.5; color: #1e293b; font-style: italic; }
+  .lesson { background: #ecfdf5; border-color: #a7f3d0; }
+  .lesson h3 { color: #059669; }
+  .lesson li { font-size: 11.8px; line-height: 1.5; margin-bottom: 5px; color: #1e293b; }
+  .lesson ul { padding-left: 16px; }
+  .footer { margin-top: 10px; font-size: 10.5px; color: #64748b; }
+</style></head>
+<body><div class="slide">
+  <div class="header">
+    <div>
+      <div class="kicker">Appendix · A note beyond the three slides</div>
+      <h1>An Interesting Age of AI — the bug our own copilot caught</h1>
+    </div>
+    <div class="author"><b>Ankit Rewar (23B2176)</b>Growth APM Assignment</div>
+  </div>
+
+  <div class="cols">
+    <div class="story">
+      <p class="lead">So here's the thing nobody says out loud: we built an AI analyst into this product because the brief asked for one — and then it caught <b>me</b>.</p>
+
+      <p>Last night I asked our copilot a simple question — <i>"exact 2025 registrations, please."</i> It said <b>2,800</b>. My dashboard said <b>2,840</b>. I did what anyone would do — asked it again, slightly more rudely. Same answer. Three times.</p>
+
+      <p>My first instinct, obviously, was "the model is hallucinating." It wasn't. The dataset readme says it plainly: the goals count only external people — <i>"distinct external people with a registration."</i> My SQL was faithfully counting <b>40 internal test users</b> straight into the funnel. To be fair, the AI was just reading the rules more carefully than its own maker. It stung a little, I won't lie.</p>
+
+      <p>The funny part is, it couldn't have done anything else. We built it to answer <b>only</b> from database tool calls — no vibes, no flattery, no confident guessing. It doesn't know how to agree with me, and honestly, that's the whole point of it.</p>
+
+      <p>So the fix went everywhere at once — dashboard, projection model, the slide tables in this deck, the copilot's own context. One number, one source of truth. And the next morning it was still answering correctly, same numbers as the deck. No drama.</p>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h3>Before → after (the 40 ghosts)</h3>
+        <table>
+          <tr><th>Metric</th><th>Was (wrong)</th><th>Now (correct)</th></tr>
+          <tr><td>Registrations</td><td class="was">2,840</td><td class="now">2,800</td></tr>
+          <tr><td>Confirmed</td><td class="was">2,540</td><td class="now">2,500</td></tr>
+          <tr><td>Attended (verified)</td><td class="was">2,090</td><td class="now">2,050</td></tr>
+          <tr><td>₹ per attendee</td><td class="was">₹131</td><td class="now">₹134</td></tr>
+          <tr><td>Miss vs 2,200 target</td><td class="was">−5.0%</td><td class="now">−6.8%</td></tr>
+        </table>
+      </div>
+
+      <div class="quote">"The intern who double-checks everything is now a JSON file in our repo. Interesting age of AI, no?"</div>
+
+      <div class="card lesson">
+        <h3>Why this is good news for the product</h3>
+        <ul>
+          <li><b>Grounded, not agreeable</b> — it answers from the DB only, so it can't flatter you into a wrong number</li>
+          <li><b>Admits gaps</b> — ask it something the data doesn't track and it says so, plainly</li>
+          <li><b>One source of truth</b> — the deck, the app and the copilot now quote the same numbers, because they read the same tables</li>
+          <li><b>The story itself</b> — if your AI catches your bug before your evaluator does, that's the product working</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Written by Ankit, not the AI. The AI checked it. Obviously. — CampusFest Mumbai 2026 · Challenge A · Ankit Rewar (23B2176)</div>
+</div></body></html>
