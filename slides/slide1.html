@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 13.333in; height: 7.5in; font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #0f172a; background: #ffffff; overflow: hidden; }
+  .slide { width: 100%; height: 100%; padding: 0.45in 0.55in; display: flex; flex-direction: column; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #4f46e5; padding-bottom: 10px; margin-bottom: 14px; }
+  .kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6366f1; font-weight: 700; }
+  h1 { font-size: 30px; line-height: 1.1; margin-top: 3px; }
+  .author { text-align: right; font-size: 13px; color: #334155; }
+  .author b { display: block; font-size: 15px; color: #0f172a; }
+  .cols { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { flex: 1; min-width: 0; }
+  .number-box { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .number-box .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; opacity: .85; }
+  .number-box .big { font-size: 34px; font-weight: 800; line-height: 1.05; margin: 4px 0 2px; }
+  .number-box .sub { font-size: 12px; opacity: .9; }
+  .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; background: #f8fafc; }
+  .card h3 { font-size: 13px; color: #4f46e5; margin-bottom: 6px; }
+  .card p, .card li { font-size: 12px; line-height: 1.45; color: #1e293b; }
+  ul { padding-left: 16px; }
+  table { border-collapse: collapse; width: 100%; }
+  th { background: #1e293b; color: #fff; font-size: 11px; padding: 4px 6px; text-align: left; font-weight: 600; }
+  td { font-size: 11px; padding: 3.5px 6px; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .good { color: #059669; font-weight: 700; }
+  .bad { color: #dc2626; font-weight: 700; }
+  .hl td { background: #eef2ff !important; font-weight: 600; }
+  .footer { margin-top: 8px; font-size: 10.5px; color: #64748b; display: flex; gap: 14px; align-items: center; }
+  .tag { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 999px; background: #eef2ff; color: #4f46e5; font-weight: 700; margin-right: 6px; }
+</style></head>
+<body><div class="slide">
+  <div class="header">
+    <div>
+      <div class="kicker">CampusFest Mumbai 2026 · Challenge A — Attendee Growth</div>
+      <h1>Slide 1 · How High Can You Aim? — 2,850 attendees on the same budget</h1>
+    </div>
+    <div class="author"><b>Ankit Rewar (23B2176)</b>Growth APM Assignment</div>
+  </div>
+
+  <div class="cols">
+    <div class="col" style="flex: 0.92;">
+      <div class="number-box">
+        <div class="label">The target</div>
+        <div class="big">Base 2,500 · Stretch 2,850</div>
+        <div class="sub">+20% / +35% vs 2025's 2,090 — on the SAME ₹3.0L budget. Official target was 2,200: beaten in both cases. Venue 4,000/day [A] → stretch ≈ 40% daily utilisation.</div>
+      </div>
+      <div class="card">
+        <h3>City: Mumbai</h3>
+        <p>India's densest college cluster (40+ degree colleges within 15 km), a 7.5M-daily local-train network for reach mechanics, and the deepest creator ecosystem — ambassador &amp; campus-tie-in plays are proven here. <b>[R]</b></p>
+      </div>
+      <div class="card">
+        <h3>Funnel model (bottom-up from our own data)</h3>
+        <table>
+          <tr><th></th><th>Sessions</th><th>Regs</th><th>Confirmed</th><th>Attended</th><th>Walk-in</th><th>Total</th></tr>
+          <tr><td>2025 actual</td><td>24,736</td><td>2,840</td><td>2,540</td><td>1,945</td><td>145</td><td><b>2,090</b></td></tr>
+          <tr class="hl"><td>Base 2026</td><td>27,616</td><td>3,384</td><td>3,033</td><td>2,348</td><td>150</td><td><b>2,498</b></td></tr>
+          <tr class="hl"><td>Stretch 2026</td><td>27,616</td><td>3,722</td><td>3,330</td><td>2,562</td><td>260</td><td><b>2,822</b></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="col" style="flex: 1.08;">
+      <div class="card">
+        <h3>Why believe the number — 2025 observed channel economics (deduped dataset)</h3>
+        <table>
+          <tr><th>Channel</th><th>Spend</th><th>Regs</th><th>Show-up</th><th>₹/Attendee</th></tr>
+          <tr><td>College Partnerships</td><td>₹31K</td><td>450</td><td class="good">85.6%</td><td class="good">₹81</td></tr>
+          <tr><td>Student Referrals</td><td>₹19K</td><td>350</td><td>78.6%</td><td class="good">₹69</td></tr>
+          <tr><td>Organic Search</td><td>₹14K</td><td>290</td><td>74.1%</td><td>₹65</td></tr>
+          <tr><td>Community Groups</td><td>₹16K</td><td>200</td><td>82.5%</td><td>₹97</td></tr>
+          <tr><td>Campus Ambassadors</td><td>₹42K</td><td>520</td><td>75.0%</td><td>₹108</td></tr>
+          <tr><td>Paid Social</td><td>₹93K</td><td>680</td><td class="bad">50.0%</td><td class="bad">₹274</td></tr>
+          <tr><td>Creator Partners</td><td>₹59K</td><td>350</td><td class="bad">50.0%</td><td class="bad">₹337</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Three structural unlocks</h3>
+        <ul>
+          <li><b>1. Reallocate the broken 55%:</b> Paid + Creators burned ₹152K (55% of budget) for 24.6% of attendees. Shift to sub-₹110/attendee, 75–86% show-up channels; saturation modeled (CPS rises sub-linearly).</li>
+          <li><b>2. Attack the no-show leak:</b> 450 confirmed registrants never came (17.7% of confirmed). Reconfirmation lifts confirmed→attended 82% → 85–90% on high-trust channels.</li>
+          <li><b>3. Referrals compound:</b> observed ₹54 CAC — scale with the bigger registrant base + team offers.</li>
+        </ul>
+      </div>
+      <div class="card" style="background:#eef2ff; border-color:#c7d2fe;">
+        <p><b>Confidence:</b> Base needs <i>only reallocation of observed behaviour</i> — no new motion — to beat 2,200. Stretch needs 3 named motions, each measurable by Mar 20; if they fail we still land Base. <span class="tag">[D]</span>dataset <span class="tag">[R]</span>researched <span class="tag">[A]</span>assumption — full math in README</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Sources: provided CampusFest 2025 dataset (deduplicated per data rules) · capacity &amp; headroom assumptions labeled · detailed calculations in README</div>
+</div></body></html>

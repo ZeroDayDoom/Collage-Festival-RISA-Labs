@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 13.333in; height: 7.5in; font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #0f172a; background: #ffffff; overflow: hidden; }
+  .slide { width: 100%; height: 100%; padding: 0.45in 0.55in; display: flex; flex-direction: column; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #4f46e5; padding-bottom: 10px; margin-bottom: 14px; }
+  .kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6366f1; font-weight: 700; }
+  h1 { font-size: 28px; line-height: 1.1; margin-top: 3px; }
+  .author { text-align: right; font-size: 13px; color: #334155; }
+  .author b { display: block; font-size: 15px; color: #0f172a; }
+  table { border-collapse: collapse; width: 100%; }
+  th { background: #1e293b; color: #fff; font-size: 11px; padding: 5px 7px; text-align: left; font-weight: 600; }
+  td { font-size: 11.5px; padding: 5px 7px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; line-height: 1.4; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .rank { font-weight: 800; color: #4f46e5; font-size: 14px; }
+  .rice { font-weight: 800; color: #4f46e5; }
+  .good { color: #059669; font-weight: 700; }
+  .bad { color: #dc2626; font-weight: 700; }
+  .cols { display: flex; gap: 16px; margin-top: 12px; flex: 1; min-height: 0; }
+  .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; background: #f8fafc; flex: 1; }
+  .card h3 { font-size: 12.5px; color: #4f46e5; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+  .card p, .card li { font-size: 11.5px; line-height: 1.45; color: #1e293b; }
+  .card ul { padding-left: 16px; }
+  .dd { border-color: #a7f3d0; background: #ecfdf5; }
+  .kill { border-color: #fecaca; background: #fef2f2; }
+  .footer { margin-top: 8px; font-size: 10.5px; color: #64748b; }
+  .framework { font-size: 12px; color: #334155; margin-bottom: 10px; }
+  .framework b { color: #4f46e5; }
+</style></head>
+<body><div class="slide">
+  <div class="header">
+    <div>
+      <div class="kicker">CampusFest Mumbai 2026 · Challenge A — Attendee Growth</div>
+      <h1>Slide 2 · Where Will You Place Your Bets?</h1>
+    </div>
+    <div class="author"><b>Ankit Rewar (23B2176)</b>Growth APM Assignment</div>
+  </div>
+
+  <div class="framework">Framework: <b>RICE</b> (Reach × Impact × Confidence ÷ Effort), scored against 2025 observed data. ₹3.0L budget · 6 owners · 12 weeks. Retained floor: ₹40K Paid Social for retargeting warm audiences only — defense, not a bet.</div>
+
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:16%">Bet</th><th style="width:30%">Concept &amp; why it works</th><th style="width:13%">Incremental</th><th style="width:9%">Budget</th><th style="width:13%">Timeline &amp; test</th><th style="width:8%">KPI</th><th style="width:7%">RICE</th></tr>
+    <tr>
+      <td class="rank">1</td><td><b>Reconfirmation &amp; Show-Up Engine</b></td>
+      <td>WhatsApp/email cadence to ~3,000 confirmed: calendar holds, D-7/D-1 nudges, one-tap confirm, check-in fast lane. Cheapest attendees in the plan — they're already registered.</td>
+      <td><b>+120–150</b><br>(30–40% of the 450 no-shows)</td><td>₹15K</td>
+      <td>Mar 20 → event · wave-1 cohort reconfirm % by D-14</td><td>Reconfirm %, confirm→attended</td><td class="rice">80</td>
+    </tr>
+    <tr>
+      <td class="rank">2</td><td><b>College Partnership Expansion</b></td>
+      <td>Scale best channel (₹81/attendee, 85.6% show-up): 38 → ~100 colleges, official fest tie-ins, bulk delegation sign-ups, inter-college competitions feeding registration.</td>
+      <td><b>+205</b></td><td>₹62K</td>
+      <td>Feb 1 → Mar 31 · # colleges signed by Mar 1</td><td>Sign-ups/college, show-up %</td><td class="rice">62</td>
+    </tr>
+    <tr>
+      <td class="rank">3</td><td><b>Referral Loop 2.0 — "Bring Your Crew"</b></td>
+      <td>Post-registration referral: group-of-4 discounts, college leaderboards, ambassador-verified invites. Only channel with compounding economics (observed CAC ₹54).</td>
+      <td><b>+160</b></td><td>₹45K</td>
+      <td>Feb 15 → Apr 5 · invites/registrant by Mar 25</td><td>K-factor proxy, cohort CAC</td><td class="rice">48</td>
+    </tr>
+    <tr>
+      <td class="rank">4</td><td><b>Creator Conversion Sprint</b></td>
+      <td>Kill broad creator reach (₹337/attendee, 50% show-up) → 8–10 conversion-focused creators doing campus takeovers <i>inside</i> partner colleges with tracked codes; frees ₹32K for bets 1–3.</td>
+      <td><b>+45</b> vs flat<br>(+₹32K freed)</td><td>₹27K</td>
+      <td>Mar 1 → Apr 10 · code redemptions by Apr 1</td><td>Redemptions/creator → attended</td><td class="rice">31</td>
+    </tr>
+    <tr>
+      <td class="rank">5</td><td><b>Day-of Capture Engine</b></td>
+      <td>125 walk-ins already arrive organically. QR checkpoints at partner-college gates on Apr 12–13, group-of-4 arrival offers, on-ground capture team.</td>
+      <td><b>+110</b> walk-ins</td><td>₹10K</td>
+      <td>Apr 10 → 13 · QR scans/hr by Apr 12 noon</td><td>Scans/hr, walk-in count</td><td class="rice">26</td>
+    </tr>
+  </table>
+
+  <div class="cols">
+    <div class="card dd">
+      <h3>▲ Double down (bets 1–3)</h3>
+      <ul>
+        <li><b>68% of incremental attendees for ₹122K</b> — all at &lt;₹85/attendee</li>
+        <li>Reconfirmation = cheapest attendees in the plan</li>
+        <li>Partnerships = best observed efficiency; Referrals = only compounding channel</li>
+      </ul>
+    </div>
+    <div class="card kill">
+      <h3>▼ Deprioritize</h3>
+      <ul>
+        <li><b>Broad Paid Social:</b> cut ₹93K → ₹40K (−57%). It took 34% of budget for 24.6% of attendees at 50% show-up. Retargeting floor only.</li>
+      </ul>
+    </div>
+    <div class="card kill">
+      <h3>✕ Reject</h3>
+      <ul>
+        <li><b>Celebrity headline act</b> — ₹5–8L min; consumes whole budget for unverifiable lift</li>
+        <li><b>Metro / OOH ads</b> — no attribution, no student targeting, untestable cheaply</li>
+        <li><b>Unproven channels</b> — anything untestable by Mar 20 fails the timebox</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>⇄ Dependencies &amp; risks</h3>
+      <ul>
+        <li>Bet 2 seeds Bet 3's registrant base; Bet 1's cadence carries referral prompts (sequenced to avoid fatigue)</li>
+        <li>Bet 4 needs ≥40 partner colleges live (Bet 2 wave 1)</li>
+        <li>Risks: partnerships saturate ~100 colleges [A]; referral abuse capped per-college; WhatsApp rate limits batched</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">Overlap handled: bets target different funnel stages (confirm-leak · acquisition · post-reg viral · day-of) — contributions add, not double-count.</div>
+</div></body></html>
