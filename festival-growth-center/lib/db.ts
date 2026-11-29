@@ -1,7 +1,30 @@
 import Database from "better-sqlite3";
+import fs from "fs";
 import path from "path";
 
-const DB_PATH = path.join(process.cwd(), "data", "campusfest.db");
+const SOURCE_DB = path.join(process.cwd(), "data", "campusfest.db");
+
+/**
+ * Resolve a writable DB path.
+ * - Local dev: use the shipped DB in ./data directly.
+ * - Vercel/serverless: the project filesystem is read-only (except /tmp),
+ *   so copy the shipped DB to /tmp on cold start and use it there.
+ *   Writes persist per warm instance; the shipped file always re-seeds a cold start.
+ */
+function resolveDbPath(): string {
+  try {
+    fs.accessSync(SOURCE_DB, fs.constants.W_OK);
+    return SOURCE_DB;
+  } catch {
+    const tmpDb = path.join("/tmp", "campusfest.db");
+    if (!fs.existsSync(tmpDb)) {
+      fs.copyFileSync(SOURCE_DB, tmpDb);
+    }
+    return tmpDb;
+  }
+}
+
+const DB_PATH = resolveDbPath();
 
 let _db: Database.Database | null = null;
 

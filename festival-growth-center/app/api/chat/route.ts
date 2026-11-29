@@ -196,7 +196,12 @@ CONTEXT: 2025 actuals: 2,840 registrations, 2,540 confirmed, 2,090 attended, ₹
 
 interface ChatMessage { role: "user" | "model"; text: string }
 
+// Vercel serverless: cap function lifetime (Hobby max 60s).
+export const maxDuration = 60;
+const WALL_CLOCK_BUDGET_MS = 52_000;
+
 export async function POST(req: NextRequest) {
+  const startedAt = Date.now();
   if (!apiKey) {
     return Response.json(
       { error: "AI copilot is not configured. Set GEMINI_API_KEY in .env.local.", needsKey: true },
@@ -213,6 +218,14 @@ export async function POST(req: NextRequest) {
   let lastOverloaded = false;
   try {
     for (let hop = 0; hop < 5; hop++) {
+      // Hard wall-clock budget so the function never hits the platform timeout.
+      if (Date.now() - startedAt > WALL_CLOCK_BUDGET_MS) {
+        return Response.json({
+          reply:
+            "The model took too long to respond this time (temporary high demand on the AI provider). Please try again — everything else in the app is unaffected.",
+          proposedTask,
+        });
+      }
       // Try the model chain; fall through on transient overload (503).
       let response: any = null;
       for (const model of MODEL_CHAIN) {
@@ -224,7 +237,7 @@ export async function POST(req: NextRequest) {
               systemInstruction: SYSTEM_PROMPT,
               tools: [{ functionDeclarations }],
               temperature: 0.2,
-              httpOptions: { timeout: 30000 },
+              httpOptions: { timeout: 20000 },
             },
           });
           break;
