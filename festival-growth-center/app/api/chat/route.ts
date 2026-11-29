@@ -30,7 +30,7 @@ function toolResult(name: string, args: any): any {
           showup_rate_pct: +(f.showup_rate * 100).toFixed(1),
         },
         official_targets_revised_plan: t,
-        note: "Impressions/reach/sessions/starts are anonymous events, NOT unique people. Attended = admitted+verified distinct persons.",
+        note: "Impressions/reach/sessions/starts are anonymous events, NOT unique people. Registrations/confirmed/attended count distinct EXTERNAL people only (dataset target semantics). Attended = admitted+verified distinct external persons.",
       };
     }
     case "get_campaign_performance": {
@@ -53,7 +53,7 @@ function toolResult(name: string, args: any): any {
     case "get_projection": {
       return {
         ...projectAttendees(),
-        note: "Projection = per-channel observed 2025 conversion rates applied to current planned budgets with saturation; stretch adds reconfirmation + referral + partnership motions. 2025 actual was 2,090 attendees; official target 2,200.",
+        note: "Projection = per-channel observed 2025 conversion rates applied to current planned budgets with saturation; stretch adds reconfirmation + referral + partnership motions. 2025 actual was 2,050 verified external attendees; official target 2,200 unique external visitors.",
       };
     }
     case "get_targets": {
@@ -193,7 +193,7 @@ HARD RULES:
 5. RECOMMENDATIONS: Recommend scale/change/stop actions with reasoning tied to data and the plan's thresholds. Propose_task when an action should become a trackable task — the user confirms in the UI.
 6. STYLE: Concise, structured, numbers-first. Use INR. Note caveats (anonymous reach ≠ unique people; attended = admitted+verified).
 
-CONTEXT: 2025 actuals: 2,840 registrations, 2,540 confirmed, 2,090 attended, ₹274K spent (₹131/attendee). Official revised targets: 3,200 registrations, 2,200 unique visitors, ₹300K budget. Strategy: 5 bets (Reconfirmation, Partnerships, Referral Loop, Creator Sprint, Day-of Capture) with scale/change/stop thresholds.`;
+CONTEXT: 2025 actuals (external people only, per dataset target semantics): 2,800 registrations, 2,500 confirmed, 2,050 attended, ₹274K spent (₹98/registration, ₹134/attendee; blended ₹134/attendee). Official revised targets: 3,200 registrations, 2,200 unique external visitors, ₹300K budget. 450 confirmed registrants did not attend (18% of confirmed). Strategy: 5 bets (Reconfirmation, Partnerships, Referral Loop, Creator Sprint, Day-of Capture) with scale/change/stop thresholds.`;
 
 interface ChatMessage { role: "user" | "model"; text: string }
 

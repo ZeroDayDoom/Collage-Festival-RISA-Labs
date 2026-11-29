@@ -59,14 +59,14 @@ export default function DashboardPage() {
           <div className="text-xs uppercase tracking-wide text-indigo-300">Projected attendees · Base plan</div>
           <div className="text-3xl font-semibold text-indigo-200 mt-1">{proj.base.toLocaleString("en-IN")}</div>
           <div className="text-xs text-slate-400 mt-1">
-            vs 2,090 in 2025 · {(proj.base / 2090 - 1 >= 0 ? "+" : "")}{pct(proj.base / 2090 - 1)} · official target 2,200
+            vs 2,050 verified external attendees in 2025 · {(proj.base / 2050 - 1 >= 0 ? "+" : "")}{pct(proj.base / 2050 - 1)} · official target 2,200
           </div>
         </div>
         <div className="rounded-xl border border-emerald-900/60 bg-emerald-950/30 p-4">
           <div className="text-xs uppercase tracking-wide text-emerald-300">Projected · Stretch (5 bets firing)</div>
           <div className="text-3xl font-semibold text-emerald-200 mt-1">{proj.stretch.toLocaleString("en-IN")}</div>
           <div className="text-xs text-slate-400 mt-1">
-            {(proj.stretch / 2090 - 1 >= 0 ? "+" : "")}{pct(proj.stretch / 2090 - 1)} vs 2025 · beats target by {pct(proj.stretch / target.unique_external_visitors_goal - 1)}
+            {(proj.stretch / 2050 - 1 >= 0 ? "+" : "")}{pct(proj.stretch / 2050 - 1)} vs 2025 · beats target by {pct(proj.stretch / target.unique_external_visitors_goal - 1)}
           </div>
         </div>
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">

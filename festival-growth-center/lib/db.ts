@@ -97,11 +97,16 @@ export function getFunnelSummary(asOf?: string): FunnelSummary {
     )
     .get() as any;
   const statuses = latestStatuses(asOf);
-  const confirmed = new Set(statuses.filter((s) => s.status === "confirmed").map((s) => s.person_id)).size;
+  // External people only — dataset target semantics ("distinct external people")
+  const extIds = new Set(
+    (db.prepare(`SELECT person_id FROM people WHERE person_type='external'`).all() as any[]).map((r) => r.person_id)
+  );
+  const confirmed = new Set(statuses.filter((s) => s.status === "confirmed" && extIds.has(s.person_id)).map((s) => s.person_id)).size;
   const attRow = db
     .prepare(
-      `SELECT COUNT(DISTINCT person_id) n FROM checkins
-       WHERE result='admitted' AND verification='verified' ${asOf ? `AND occurred_at <= '${asOf}'` : ""}`
+      `SELECT COUNT(DISTINCT c.person_id) n FROM checkins c
+       JOIN people p ON p.person_id = c.person_id AND p.person_type='external'
+       WHERE c.result='admitted' AND c.verification='verified' ${asOf ? `AND c.occurred_at <= '${asOf}'` : ""}`
     )
     .get() as any;
   const registrations = regs.n;
@@ -171,17 +176,21 @@ export function getCampaignPerformance(): CampaignPerf[] {
     )
     .all() as any[];
   const statuses = latestStatuses();
+  const extIds = new Set(
+    (db.prepare(`SELECT person_id FROM people WHERE person_type='external'`).all() as any[]).map((r) => r.person_id)
+  );
   const confByCamp: Record<string, Set<string>> = {};
   for (const s of statuses) {
-    if (s.status === "confirmed" && s.campaign_id) {
+    if (s.status === "confirmed" && s.campaign_id && extIds.has(s.person_id)) {
       (confByCamp[s.campaign_id] ??= new Set()).add(s.person_id);
     }
   }
   const attRows = db
     .prepare(
-      `SELECT campaign_id, COUNT(DISTINCT person_id) n FROM checkins
-       WHERE result='admitted' AND verification='verified' AND campaign_id IS NOT NULL
-       GROUP BY campaign_id`
+      `SELECT c.campaign_id, COUNT(DISTINCT c.person_id) n FROM checkins c
+       JOIN people p ON p.person_id = c.person_id AND p.person_type='external'
+       WHERE c.result='admitted' AND c.verification='verified' AND c.campaign_id IS NOT NULL
+       GROUP BY c.campaign_id`
     )
     .all() as any[];
 
@@ -262,12 +271,12 @@ export function projectAttendees(): { base: number; stretch: number; perCampaign
   const camps = getCampaignPerformance();
   // Saturation headroom per channel [Assumption] — CPS rises sub-linearly with spend scale
   const HEADROOM: Record<string, number> = {
-    ambassadors: 2.2, paid_social: 3.0, creators: 2.5, partnerships: 2.6,
+    ambassadors: 2.2, paid_social: 3.0, creators: 2.5, college_partners: 2.6,
     referrals: 2.4, organic: 1.3, community: 2.0,
   };
   // Stretch show-up overrides [Assumption]: reconfirmation engine + focused motions
   const STRETCH_SHOWUP: Record<string, number> = {
-    partnerships: 0.9, referrals: 0.85, organic: 0.8, community: 0.87,
+    college_partners: 0.9, referrals: 0.85, organic: 0.8, community: 0.87,
     ambassadors: 0.82, paid_social: 0.6, creators: 0.58,
   };
   const STRETCH_REG_UPLIFT = 1.1;
@@ -286,16 +295,18 @@ export function projectAttendees(): { base: number; stretch: number; perCampaign
     const sessions = c.budget_inr / effCps;
     const rr = Math.min(c.reg_rate, 0.3);
     const cf = Math.min(c.confirm_rate, 0.97);
-    const suBase = Math.min(c.showup_rate, 0.95);
+    // confirmed→attended rate (NOT attended/registrations) — matches the Slide 1 model
+    const suFromConf = c.confirmed ? c.attended / c.confirmed : 0;
+    const suBase = Math.min(suFromConf, 0.95);
     const regsB = sessions * rr;
     const attB = regsB * cf * suBase;
-    const suS = STRETCH_SHOWUP[c.channel] ?? Math.min(c.showup_rate * 1.08, 0.95);
+    const suS = STRETCH_SHOWUP[c.channel] ?? Math.min(suFromConf * 1.08, 0.95);
     const attS = regsB * STRETCH_REG_UPLIFT * cf * suS;
     base += attB;
     stretch += attS;
     perCampaign.push({ campaign_name: c.campaign_name, spend: c.budget_inr, projected_base: Math.round(attB), projected_stretch: Math.round(attS) });
   }
-  const walkinBase = 150, walkinStretch = 260; // [Data 125 observed 2025 + Assumption uplift]
+  const walkinBase = 130, walkinStretch = 240; // [Data 125 observed 2025 + Assumption uplift]
   return { base: Math.round(base + walkinBase), stretch: Math.round(stretch + walkinStretch), perCampaign };
 }
 
