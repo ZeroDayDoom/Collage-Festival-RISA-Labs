@@ -49,7 +49,7 @@ See `../analysis/growth_model.py` — bottom-up per-channel funnel from observed
 - Python (pandas) for data cleaning/analysis; the assignment's provided dataset, unmodified upstream
 
 ## Known limitations
-- **AI provider load:** during periods of heavy demand Google's models can return 503/504s. The copilot mitigates this with a 7-model fallback chain, per-request timeouts, and a wall-clock budget — degrading to a clear "models are busy, try again" message instead of hanging or failing. All non-AI features are unaffected.
+- **AI provider quotas:** the free Gemini tier allows ~20 requests/model/day per API-key project. The copilot rotates across 7 models and supports multiple keys (`GEMINI_API_KEYS` comma-separated — each AI Studio project has its own daily pool), degrading gracefully with diagnostics if everything is exhausted. For heavy testing, add a second free key or enable pay-as-you-go billing (flash models cost fractions of a cent per question).
 - Copilot requires a Gemini API key; without one it is disabled by design (no hardcoded answers)
 - Simulated 2026 planning data (budgets, tasks) created by us — clearly separated from 2025 actuals
 - Venue capacity (4,000/day) is an assumption, not dataset-sourced
