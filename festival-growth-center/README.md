@@ -49,7 +49,8 @@ See `../analysis/growth_model.py` — bottom-up per-channel funnel from observed
 - Python (pandas) for data cleaning/analysis; the assignment's provided dataset, unmodified upstream
 
 ## Known limitations
+- **AI provider load:** during periods of heavy demand Google's models can return 503/504s. The copilot mitigates this with a 7-model fallback chain, per-request timeouts, and a wall-clock budget — degrading to a clear "models are busy, try again" message instead of hanging or failing. All non-AI features are unaffected.
 - Copilot requires a Gemini API key; without one it is disabled by design (no hardcoded answers)
 - Simulated 2026 planning data (budgets, tasks) created by us — clearly separated from 2025 actuals
 - Venue capacity (4,000/day) is an assumption, not dataset-sourced
-- Attribution is first-touch by campaign; alternatives would change CAC, not the realloc­ation conclusion
+- Attribution is first-touch by campaign; alternatives would change CAC, not the reallocation conclusion
