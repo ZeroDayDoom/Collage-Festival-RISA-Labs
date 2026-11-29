@@ -230,6 +230,9 @@ export async function POST(req: NextRequest) {
       // Try the model chain; fall through on transient overload (503).
       let response: any = null;
       for (const model of MODEL_CHAIN) {
+        // Deadline guard INSIDE the chain: need room for one more attempt
+        // (bounded by the 20s per-request timeout) or bail gracefully.
+        if (Date.now() - startedAt > WALL_CLOCK_BUDGET_MS - 21_000) break;
         try {
           response = await ai.models.generateContent({
             model,
@@ -254,8 +257,9 @@ export async function POST(req: NextRequest) {
       }
       if (!response) {
         return Response.json(
-          { error: "All AI models are temporarily overloaded — please try again in a few seconds." },
-          { status: 503 }
+          { reply:
+            "The AI models are responding slowly right now (temporary high demand on the provider). Everything else in the command center is unaffected — please try the question again in a few seconds.",
+            proposedTask },
         );
       }
 
