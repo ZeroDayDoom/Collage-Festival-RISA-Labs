@@ -211,7 +211,7 @@ export async function POST(req: NextRequest) {
   const { messages } = (await req.json()) as { messages: ChatMessage[] };
   if (!messages?.length) return Response.json({ error: "messages required" }, { status: 400 });
 
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
   const contents: any[] = messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
 
   let proposedTask: any = null;
@@ -243,7 +243,7 @@ export async function POST(req: NextRequest) {
           break;
         } catch (e: any) {
           const m = String(e?.message ?? e);
-          const transient = ["503", "504", "429", "500", "UNAVAILABLE", "DEADLINE", "high demand", "overload", "rate limit", "RESOURCE_EXHAUSTED"].some((k) => m.includes(k));
+          const transient = ["503", "504", "429", "500", "UNAVAILABLE", "DEADLINE", "high demand", "overload", "rate limit", "RESOURCE_EXHAUSTED", "NOT_FOUND", "is not found", "not supported for generateContent"].some((k) => m.includes(k));
           if (transient) {
             lastOverloaded = true;
             continue; // try next model in the chain
