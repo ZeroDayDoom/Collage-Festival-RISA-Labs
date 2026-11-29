@@ -4,6 +4,8 @@
 
 A complete growth submission: a 3-slide evidence-backed strategy, a working analytics + execution product with an embedded AI growth analyst, and the full reasoning trail between them.
 
+![Dashboard preview](docs/dashboard-preview.png)
+
 ---
 
 ## 📦 What's in this repo
