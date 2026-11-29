@@ -6,11 +6,15 @@ import {
 } from "@/lib/db";
 
 const MODEL_CHAIN = (process.env.GEMINI_MODELS ??
-  "gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-latest")
+  "gemini-3.6-flash,gemini-3.5-flash,gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-latest")
   .split(",")
   .map((m) => m.trim())
   .filter(Boolean);
-const apiKey = process.env.GEMINI_API_KEY;
+// Multiple keys (comma-separated) rotate across AI Studio projects — each has its own daily quota.
+const API_KEYS = (process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 
 // ---------- Tool implementations (grounded in the actual DB) ----------
 function toolResult(name: string, args: any): any {
@@ -203,16 +207,19 @@ const WALL_CLOCK_BUDGET_MS = 52_000;
 
 export async function POST(req: NextRequest) {
   const startedAt = Date.now();
-  if (!apiKey) {
+  if (!API_KEYS.length) {
     return Response.json(
-      { error: "AI copilot is not configured. Set GEMINI_API_KEY in .env.local.", needsKey: true },
+      { error: "AI copilot is not configured. Set GEMINI_API_KEY (or GEMINI_API_KEYS) in .env.local.", needsKey: true },
       { status: 503 }
     );
   }
   const { messages } = (await req.json()) as { messages: ChatMessage[] };
   if (!messages?.length) return Response.json({ error: "messages required" }, { status: 400 });
 
-  const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
+  // One client per key — each AI Studio project carries its own free-tier daily quota,
+  // so keys rotate when one project's pool is exhausted (429).
+  const clients = API_KEYS.map((k) => new GoogleGenAI({ apiKey: k, httpOptions: { apiVersion: "v1beta" } }));
+  console.error(`[chat] keys=${API_KEYS.length} chain=[${MODEL_CHAIN.join(",")}]`);
   const contents: any[] = messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
 
   let proposedTask: any = null;
@@ -227,38 +234,47 @@ export async function POST(req: NextRequest) {
           proposedTask,
         });
       }
-      // Try the model chain; fall through on transient overload (503).
+      // Try each key × each model; fall through on transient errors (503/504) and
+      // per-key quota exhaustion (429) — the next key gets a fresh daily pool.
       let response: any = null;
-      for (const model of MODEL_CHAIN) {
-        // Deadline guard INSIDE the chain: need room for one more attempt
-        // (bounded by the 20s per-request timeout) or bail gracefully.
-        if (Date.now() - startedAt > WALL_CLOCK_BUDGET_MS - 21_000) break;
-        try {
-          response = await ai.models.generateContent({
-            model,
-            contents,
-            config: {
-              systemInstruction: SYSTEM_PROMPT,
-              tools: [{ functionDeclarations }],
-              temperature: 0.2,
-              httpOptions: { timeout: 20000 },
-            },
-          });
-          break;
-        } catch (e: any) {
-          const m = String(e?.message ?? e);
-          const transient = ["503", "504", "429", "500", "UNAVAILABLE", "DEADLINE", "high demand", "overload", "rate limit", "RESOURCE_EXHAUSTED", "NOT_FOUND", "is not found", "not supported for generateContent"].some((k) => m.includes(k));
-          if (transient) {
-            lastOverloaded = true;
-            continue; // try next model in the chain
+      const failures: string[] = [];
+      outer:
+      for (let ki = 0; ki < clients.length; ki++) {
+        for (const model of MODEL_CHAIN) {
+          // Deadline guard INSIDE the chain: need room for one more attempt
+          // (bounded by the 25s per-request timeout) or bail gracefully.
+          if (Date.now() - startedAt > WALL_CLOCK_BUDGET_MS - 26_000) break outer;
+          try {
+            response = await clients[ki].models.generateContent({
+              model,
+              contents,
+              config: {
+                systemInstruction: SYSTEM_PROMPT,
+                tools: [{ functionDeclarations }],
+                temperature: 0.2,
+                httpOptions: { timeout: 25000 },
+              },
+            });
+            break outer;
+          } catch (e: any) {
+            const m = String(e?.message ?? e);
+            const codeMatch = m.match(/"code":\s*(\d+)/);
+            failures.push(`${model}@k${ki + 1}:${codeMatch ? codeMatch[1] : "?"}`);
+            const transient = ["503", "504", "429", "500", "UNAVAILABLE", "DEADLINE", "high demand", "overload", "rate limit", "RESOURCE_EXHAUSTED", "NOT_FOUND", "is not found", "not supported for generateContent"].some((k) => m.includes(k));
+            if (transient) {
+              lastOverloaded = true;
+              continue; // try next model / next key
+            }
+            throw e;
           }
-          throw e;
         }
       }
       if (!response) {
+        console.error(`[chat] all models failed in ${Date.now() - startedAt}ms; failures=${JSON.stringify(failures)}`);
         return Response.json(
           { reply:
-            "The AI models are responding slowly right now (temporary high demand on the provider). Everything else in the command center is unaffected — please try the question again in a few seconds.",
+            "The AI models are responding slowly right now (temporary high demand on the provider). Everything else in the command center is unaffected — please try the question again in a few seconds."
+            + (failures.length ? `\n\n(tried: ${failures.join(", ")})` : ""),
             proposedTask },
         );
       }
