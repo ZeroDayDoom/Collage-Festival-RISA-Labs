@@ -5,7 +5,8 @@ import {
   getBudgetPacing, projectAttendees, getTargets, getDb,
 } from "@/lib/db";
 
-const MODEL_CHAIN = (process.env.GEMINI_MODELS ?? "gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash,gemini-flash-latest")
+const MODEL_CHAIN = (process.env.GEMINI_MODELS ??
+  "gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-latest")
   .split(",")
   .map((m) => m.trim())
   .filter(Boolean);
